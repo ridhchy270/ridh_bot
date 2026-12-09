@@ -36,11 +36,11 @@ function getPrefixInfo(threadPrefix) {
     const groupPrefix = threadPrefix || systemPrefix;
 
     return [
-        "┌──[ RAVEN AI ]",
+        "┌──[ Ry Zaxy ]",
         "│",
         `├─ SYSTEM_PREFIX : ${systemPrefix}`,
         `├─ GROUP_PREFIX  : ${groupPrefix}`,
-        "├─ ADMIN         : Toshiro Editz",
+        "├─ ADMIN         : Ridh Islam ayan",
         `├─ UPTIME        : ${getUptime()}`,
         "└─ STATUS        : ONLINE",
         "└──────────────────"
