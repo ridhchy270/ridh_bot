@@ -35,7 +35,7 @@ module.exports = {
       const sendHelp = async text => message.reply(text);
 
       // ==============================
-      // FULL HELP MENU
+      // Zaxy HELP MENU
       // ==============================
 
       if (args.length === 0) {
