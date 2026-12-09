@@ -16,7 +16,7 @@ module.exports = {
     const msg = `╭─〔 ❄️ Zaxy GOATBOT V2 〕─╮
 
 📂 GitHub Repository
-https://github.com/toshiroeditz/Raven-Goatbot-V2-Updated-
+https://github.com/ridhchy270/ridh_bot.git-
 
 ❄️ Fork the repository and start your own project!
 ⭐ Don't forget to give this repository a star!
