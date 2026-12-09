@@ -9,13 +9,9 @@ module.exports = {
     aliases: ["gs", "market", "cmdstore"],
     version: "0.0.1",
     role: 2,
-    author: "ArYAN",
-    shortDescription: {
-      en: "📌 Goatstore - Your Command Marketplace"
-    },
-    longDescription: {
-      en: "📌 Browse, search, upload, and manage your commands in the GoatStore marketplace with easy sharing cmds."
-    },
+    author: "Ridh Islam Ayan",
+    shortDescription: { en: "📌 Goatstore - Your Command Marketplace" },
+    longDescription: { en: "📌 Browse, search, upload, and manage your commands in the GoatStore marketplace with easy sharing cmds." },
     category: "𝗠𝗮𝗿𝗸𝗲𝘁",
     cooldowns: 0,
   },
@@ -43,17 +39,13 @@ module.exports = {
       }
 
       const command = args[0].toLowerCase();
-
       switch (command) {
         case "show": {
           const itemID = parseInt(args[1]);
           if (isNaN(itemID)) return sendBeautifulMessage("\n[⚠️]➜ Please provide a valid item ID.");
           const response = await axios.get(`${GoatStor}/api/item/${itemID}`);
           const item = response.data;
-          
-          
           const bangladeshTime = new Date(item.createdAt).toLocaleString('en-US', { timeZone: 'Asia/Dhaka' });
-
           return sendBeautifulMessage(
             "\n" +
             `╭─❯ 👑 𝗡𝗮𝗺𝗲\n╰ ${item.itemName}\n\n` +
@@ -118,15 +110,9 @@ module.exports = {
           const { data: stats } = await axios.get(`${GoatStor}/api/stats`);
           const { hosting, totalCommands, totalLikes, dailyActiveUsers, popularTags, topAuthors, topViewed } = stats;
           const uptimeStr = `${hosting?.uptime?.years}y ${hosting?.uptime?.months}m ${hosting?.uptime?.days}d ${hosting?.uptime?.hours}h ${hosting?.uptime?.minutes}m ${hosting?.uptime?.seconds}s`;
-          const tagList = popularTags.map((tag, i) =>
-            `${i + 1}. ${tag._id || 'Unknown'} (${tag.count})`
-          ).join('\n');
-          const authorList = topAuthors.map((a, i) =>
-            `${i + 1}. ${a._id || 'Unknown'} (${a.count})`
-          ).join('\n');
-          const viewedList = topViewed.map((v, i) =>
-            `${i + 1}. ${v.itemName} 𝗜𝗗: ${v.itemID}\n 𝗩𝗶𝗲𝘄𝘀: ${v.views}`
-          ).join('\n\n');
+          const tagList = popularTags.map((tag, i) => `${i + 1}. ${tag._id || 'Unknown'} (${tag.count})`).join('\n');
+          const authorList = topAuthors.map((a, i) => `${i + 1}. ${a._id || 'Unknown'} (${a.count})`).join('\n');
+          const viewedList = topViewed.map((v, i) => `${i + 1}. ${v.itemName} 𝗜𝗗: ${v.itemID}\n 𝗩𝗶𝗲𝘄𝘀: ${v.views}`).join('\n\n');
           return sendBeautifulMessage(
             `\n╭─❯ 📦 Total Commands: ${totalCommands}\n` +
             `├─❯ 💝 Total Liks: ${totalLikes}\n` +
@@ -134,7 +120,7 @@ module.exports = {
             `╰─❯ ⏰ Uptime: ${uptimeStr}\n\n` +
             `══『 🌟 Top Authors 』══\n╰${authorList}\n\n` +
             `══『 🔥 Most Viewed 』══\n╰${viewedList}\n` +
-            `      🌐 𝗛𝗼𝘀𝘁𝗶𝗻𝗴 𝗜𝗻𝗳𝗼\n` +
+            ` 🌐 𝗛𝗼𝘀𝘁𝗶𝗻𝗴 𝗜𝗻𝗳𝗼\n` +
             `╭─❯ 💻 𝗦𝘆𝘀𝘁𝗲𝗺\n` +
             `├ 🔧 ${hosting.system.platform} (${hosting.system.arch})\n` +
             `├ 📌 Node ${hosting.system.nodeVersion}\n` +
@@ -163,11 +149,7 @@ module.exports = {
           try {
             const code = fs.readFileSync(commandPath, 'utf8');
             let commandFile;
-            try {
-              commandFile = require(commandPath);
-            } catch (err) {
-              return sendBeautifulMessage("\n[⚠️]➜  Invalid command file.");
-            }
+            try { commandFile = require(commandPath); } catch (err) { return sendBeautifulMessage("\n[⚠️]➜ Invalid command file."); }
             const uploadData = {
               itemName: commandFile.config?.name || commandName,
               description: commandFile.config?.longDescription?.en || commandFile.config?.shortDescription?.en || "No description",
@@ -183,7 +165,7 @@ module.exports = {
                 `╭─❯ ✅ 𝗦𝘁𝗮𝘁𝘂𝘀\n╰ command uploaded successfully\n\n` +
                 `╭─❯ 👑 𝗡𝗮𝗺𝗲\n╰ ${uploadData.itemName}\n\n` +
                 `╭─❯ 🆔 𝗜𝗗\n╰ ${itemID}\n\n` +
-                `╭─❯ 👨‍💻 𝗔𝘂𝘁𝗵𝗼𝗿\n╰ ${uploadData.authorName}\n\n`  +
+                `╭─❯ 👨‍💻 𝗔𝘂𝘁𝗵𝗼𝗿\n╰ ${uploadData.authorName}\n\n` +
                 `╭─❯ 🔗 𝗥𝗮𝘄 𝗟𝗶𝗻𝗸\n╰ ${link}`
               );
             }
@@ -194,8 +176,7 @@ module.exports = {
           }
         }
 
-        default:
-          return sendBeautifulMessage("\n[⚠️]➜ Invalid subcommand. Use `Help GoatStore` for options");
+        default: return sendBeautifulMessage("\n[⚠️]➜ Invalid subcommand. Use `Help GoatStore` for options");
       }
     } catch (err) {
       console.error("GoatStore Error:", err);
