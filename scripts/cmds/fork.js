@@ -13,7 +13,7 @@ module.exports = {
   },
 
   onStart: async function ({ message }) {
-    const msg = `╭─〔 ❄️ RAVEN GOATBOT V2 〕─╮
+    const msg = `╭─〔 ❄️ Zaxy GOATBOT V2 〕─╮
 
 📂 GitHub Repository
 https://github.com/toshiroeditz/Raven-Goatbot-V2-Updated-
@@ -21,7 +21,7 @@ https://github.com/toshiroeditz/Raven-Goatbot-V2-Updated-
 ❄️ Fork the repository and start your own project!
 ⭐ Don't forget to give this repository a star!
 
-╰──────〔 TOSHIRO EDITZ 〕──────╯
+╰──────〔 Ridh Islam Ayan 〕──────╯
 
 ⚡ Powered by fca-toshiro`;
 
